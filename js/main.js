@@ -881,7 +881,7 @@
         v.preload = 'auto';
         v.poster = $('img', c).getAttribute('src');
         // controles del navegador, como en Trabajos: duración, volumen y pantalla completa (30/11)
-        v.controls = true;
+        v.controls = false; v.muted = true; v.loop = true; v.setAttribute('muted', '');
         v.addEventListener('play', function () { c.classList.add('is-started', 'is-playing'); });
         v.addEventListener('pause', function () { c.classList.remove('is-playing'); });
         v.addEventListener('ended', function () { c.classList.remove('is-playing'); });
@@ -939,6 +939,7 @@
       });
       range = null; setTimeout(measureRange, (dur + 0.6) * 1000);
       centerOpen();
+      startMain();
     }
     // Con la galería abierta no se puede deslizar la página: hay que cerrarla
     // (X, Esc o pulsando fuera) para seguir avanzando
@@ -988,12 +989,13 @@
       stopAll();
       var prev = order[0];
       cards[prev].classList.remove('is-started', 'is-playing');
-      var pv = $('video', cards[prev]); if (pv) { pv.pause(); pv.controls = false; }
-      var nv = $('video', cards[k]); if (nv) nv.controls = true;
+      var pv = $('video', cards[prev]); if (pv) pv.pause();
       order[0] = k; order[pos] = prev;
       apply(true);
       setInfo(true);
+      startMain();
     }
+    function startMain() { var v = $('video', cards[order[0]]); if (!v || v.paused) toggleMain(); }
 
     cards.forEach(function (c, k) {
       c.setAttribute('data-label', c.getAttribute('aria-label'));
@@ -1001,7 +1003,6 @@
         if (!open) openStack();
         else if (order[0] === k) {
           // con el vídeo en marcha, los clics en el vídeo los gestionan sus controles
-          if (ev && ev.target && ev.target.tagName === 'VIDEO' && c.classList.contains('is-started')) return;
           toggleMain();
         }
         else pick(k);

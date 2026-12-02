@@ -1864,4 +1864,5 @@ html.ld-on .hdr { opacity: 0; visibility: hidden; }
 .footer__word { font-size: clamp(54px, 16.2vw, 290px); }
 /* 2-dic: en las miniaturas de la galería el clic va a la tarjeta, nunca al vídeo */
 .stack__card:not(.is-main) video { pointer-events: none; }
+.stack__play { display: none !important; }
 
