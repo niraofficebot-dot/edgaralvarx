@@ -386,7 +386,7 @@
        con la misma curva suave que la transición del menú. Si se vuelve hacia
        arriba, cada escena se deshace completa. */
     var T1 = 2.75, T2 = 2.95;
-    var thumbImg = $('img, video', thumb);
+    var thumbImg = $('img', thumb);
     // 1 · entrada rápida que frena despacio; las letras se desplazan con ella
     var thumbTl = gsap.timeline({ paused: true })
       .set(thumb, { visibility: 'visible' }, 0.001)
@@ -403,7 +403,7 @@
     // la foto ocupa siempre la pantalla y se recorta con una ventana (clip-path)
     // que va de la miniatura a la pantalla completa, mientras la imagen se escala
     // con transform para verse entera dentro de esa ventana. Todo por GPU.
-    var picImgs = pics.map(function (pc) { return $('img, video', pc); });
+    var picImgs = pics.map(function (pc) { return $('img', pc); });
     var grow = { p: 0 }, winRight = 0, thumbRight = 0, growing = false;
     // punto de partida = dónde está la miniatura AHORA (aunque aún esté entrando):
     // así la foto nunca salta de tamaño al empezar a crecer ni al volver

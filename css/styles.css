@@ -1863,8 +1863,3 @@ html.ld-on .hdr { opacity: 0; visibility: hidden; }
 /* «edgaralvarx.» tiene dos letras más que el original: se ajusta para que el punto no se salga */
 .footer__word { font-size: clamp(54px, 16.2vw, 290px); }
 
-
-/* vídeo con Bryant Myers en «Sobre mí»: mismas reglas que tenía la foto */
-.focus__thumb video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 45% 40%; }
-.about__photo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 40%; }
-.has-motion .about__pic video { width: 100%; height: 100%; object-fit: cover; object-position: 45% 40%; will-change: transform; }
