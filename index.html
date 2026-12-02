@@ -21,7 +21,7 @@
   <link rel="preload" href="fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/InterTight-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=202612021439">
+  <link rel="stylesheet" href="css/styles.css?v=202612021509">
   <style>
 /* Se inserta dentro de <head> de cada página (construir.py, {{VT_CSS}}):
    el navegador tiene que conocer estas reglas antes de pintar la página nueva. */
@@ -119,6 +119,43 @@ html.vt-hold #main, html.vt-hold .footer, html.vt-hold body > footer { visibilit
       }
     })(document.documentElement);
   </script>
+<style>
+/* 2-dic: «Mis dos mundos» (Nira y Nomad) */
+.worlds { position: relative; z-index: 2; background: var(--paper); font-family: var(--font); padding: clamp(90px, 14vh, 170px) 0 clamp(60px, 10vh, 120px); }
+.worlds__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 40px; margin-bottom: clamp(30px, 5vh, 56px); }
+.worlds__title, .worlds__lead, .world h3, .world p, .world__go { font-family: var(--font); }
+.worlds__title { margin: 0; font-size: clamp(52px, 9vw, 150px); line-height: .86; letter-spacing: -.055em; font-weight: 500; text-transform: uppercase; color: var(--ink); }
+.worlds__title em { font-style: normal; color: var(--grey); }
+.worlds__lead { margin: 0; max-width: 21em; font-size: clamp(16px, 1.35vw, 20px); line-height: 1.35; color: var(--ink); opacity: .75; }
+.worlds__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
+.world { display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: #0A0B0D; color: #fff; box-shadow: 0 40px 80px -50px rgba(0,0,0,.55); }
+.world--nomad { background: #121212; }
+.world__media { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+.world__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.world__body { display: grid; gap: 14px; justify-items: start; padding: clamp(22px, 2.4vw, 34px); }
+.world__chip { font: 500 12px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .04em; text-transform: uppercase; padding: 7px 11px; border-radius: 99px; background: rgba(45,232,164,.14); color: #2DE8A4; }
+.world--nomad .world__chip { background: rgba(255,255,255,.1); color: #fff; }
+.world h3 { margin: 0; font-size: clamp(30px, 3vw, 46px); line-height: 1; letter-spacing: -.035em; font-weight: 500; }
+.world p { margin: 0; max-width: 34em; font-size: clamp(15px, 1.1vw, 17px); line-height: 1.5; color: rgba(255,255,255,.72); }
+.world__go { display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 18px; margin-top: 6px; border-radius: 99px; border: 1px solid rgba(255,255,255,.22); color: #fff; text-decoration: none; font-size: 15px; transition: background .25s, color .25s, border-color .25s; }
+.world__go svg { width: 17px; height: 17px; }
+.world__go:hover { background: #2DE8A4; border-color: #2DE8A4; color: #0A0B0D; }
+@media (max-width: 768px) { .worlds__grid { grid-template-columns: 1fr; } .worlds__grid > * { grid-column: 1 / -1; } }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var vs = document.querySelectorAll('.world__media video');
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) { if (!v.src) v.src = v.getAttribute('data-src'); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      else v.pause();
+    });
+  }, { rootMargin: '200px 0px' });
+  vs.forEach(function (v) { io.observe(v); });
+});
+</script>
   <script type="speculationrules">{"prefetch":[{"urls":["index.html","trabajos.html"],"eagerness":"eager"}]}</script>
   <link rel="prefetch" href="trabajos.html">
 </head>
@@ -173,17 +210,17 @@ html.vt-hold #main, html.vt-hold .footer, html.vt-hold body > footer { visibilit
 
     <div class="focus" id="enfoque" data-name="Enfoque" role="region" aria-label="Enfoque">
       <div class="focus__inner">
-        <p class="focus__text"><span class="focus__thumb" aria-hidden="true"><img fetchpriority="low" src="assets/img/sobre-mi.webp?v=202612021439" alt=""></span>Un emprendedor que no solo<br class="br-m"> te hace una web,<br class="br-d"> sino el sistema que tu negocio necesita<br class="br-d"> para vender más cada mes y saber por qué.</p>
+        <p class="focus__text"><span class="focus__thumb" aria-hidden="true"><img fetchpriority="low" src="assets/img/sobre-mi.webp?v=202612021509" alt=""></span>Un emprendedor que no solo<br class="br-m"> te hace una web,<br class="br-d"> sino el sistema que tu negocio necesita<br class="br-d"> para vender más cada mes y saber por qué.</p>
       </div>
     </div>
 
     <div class="about" id="sobre-mi" data-name="Sobre mí">
       <div class="about__frame" aria-hidden="true">
-        <div class="about__half about__half--l"><div class="about__pic"><img fetchpriority="low" src="assets/img/sobre-mi.webp?v=202612021439" alt=""></div></div>
-        <div class="about__half about__half--r"><div class="about__pic"><img fetchpriority="low" src="assets/img/sobre-mi.webp?v=202612021439" alt=""></div></div>
+        <div class="about__half about__half--l"><div class="about__pic"><img fetchpriority="low" src="assets/img/sobre-mi.webp?v=202612021509" alt=""></div></div>
+        <div class="about__half about__half--r"><div class="about__pic"><img fetchpriority="low" src="assets/img/sobre-mi.webp?v=202612021509" alt=""></div></div>
       </div>
       <div class="about__grid">
-        <div class="about__photo"><img src="assets/img/sobre-mi.webp?v=202612021439" alt="Edgar Alvarx como staff en un evento de Red Bull" loading="lazy"></div>
+        <div class="about__photo"><img src="assets/img/sobre-mi.webp?v=202612021509" alt="Edgar Alvarx como staff en un evento de Red Bull" loading="lazy"></div>
         <div class="about__copy">
           <h2 class="label">Sobre mí</h2>
           <p>Tengo 26 años, soy de Barcelona y dirijo Nira Agency. Monto webs, anuncios y paneles para negocios que quieren vender más y saber de dónde sale cada venta. Para mí el marketing no es magia: es sistema, datos y ejecución repetida.</p>
@@ -225,12 +262,17 @@ html.vt-hold #main, html.vt-hold .footer, html.vt-hold body > footer { visibilit
         <span class="stack__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
         <template><div class="meta"><span class="chip chip--magma">Web</span><span class="chip">Eventos</span></div><h3>Nike · Toma</h3><p class="desc">La web oficial del torneo de Nike en Barcelona: inscripciones, pagos, cuadros y resultados en directo hasta la final.</p><p class="role"><strong>Lo que hicimos:</strong> web oficial del torneo, sistema de inscripciones y pagos, cuadros y resultados en directo.</p></template>
       </article>
-      <article class="stack__card" data-i="4" data-video="assets/video/rpgestio.mp4" data-orient="horizontal" tabindex="0" role="button" aria-label="RP Gestió">
+      <article class="stack__card" data-i="4" data-video="assets/video/redbull.mp4" data-orient="horizontal" tabindex="0" role="button" aria-label="Red Bull">
+        <img src="assets/img/portadas/redbull.webp" alt="" loading="lazy" decoding="async">
+        <span class="stack__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        <template><div class="meta"><span class="chip chip--magma">Web</span><span class="chip">Eventos</span></div><h3>Red Bull</h3><p class="desc">Plataforma del Red Bull Qualifier con sedes en Madrid, Barcelona y Bilbao, inscripciones por ciudad y resultados en directo.</p><p class="role"><strong>Lo que hicimos:</strong> web multiciudad del torneo, inscripciones por sede, cuadros y resultados en directo.</p></template>
+      </article>
+      <article class="stack__card" data-i="5" data-video="assets/video/rpgestio.mp4" data-orient="horizontal" tabindex="0" role="button" aria-label="RP Gestió">
         <img src="assets/img/portadas/rpgestio.webp" alt="" loading="lazy" decoding="async">
         <span class="stack__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
         <template><div class="meta"><span class="chip chip--magma">Web</span><span class="chip">Servicios</span></div><h3>RP Gestió</h3><p class="desc">Web de una empresa creada por futbolistas para futbolistas: patrimonio e inversión explicados sin jerga.</p><p class="role"><strong>Lo que hicimos:</strong> web corporativa en catalán, servicios de patrimonio e inversión sin jerga, captación: formulario y contacto directo.</p></template>
       </article>
-      <article class="stack__card" data-i="5" data-video="assets/video/unika.mp4" data-orient="horizontal" tabindex="0" role="button" aria-label="Unika Home">
+      <article class="stack__card" data-i="6" data-video="assets/video/unika.mp4" data-orient="horizontal" tabindex="0" role="button" aria-label="Unika Home">
         <img src="assets/img/portadas/unika.webp" alt="" loading="lazy" decoding="async">
         <span class="stack__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
         <template><div class="meta"><span class="chip chip--magma">Web</span><span class="chip">Inmobiliaria</span></div><h3>Unika Home</h3><p class="desc">Web a medida para una promotora: cada promoción con sus renders, plantas y disponibilidad, y un gestor propio para publicar.</p><p class="role"><strong>Lo que hicimos:</strong> web a medida por promoción, gestor propio para publicar, renders, plantas y disponibilidad.</p></template>
@@ -278,6 +320,35 @@ html.vt-hold #main, html.vt-hold .footer, html.vt-hold body > footer { visibilit
 </section>
 
 <!-- ============ 3. Servicios ============ -->
+<section class="worlds" id="mundos" data-theme="light" data-name="Mis dos mundos">
+  <div class="wrap">
+    <header class="worlds__head">
+      <h2 class="worlds__title">Mis dos <em>mundos</em></h2>
+      <p class="worlds__lead">Llevo una agencia y una marca de ropa a la vez. Lo que pruebo en una lo aplico en la otra.</p>
+    </header>
+    <div class="worlds__grid">
+      <article class="world world--nira">
+        <div class="world__media"><video muted loop playsinline preload="none" poster="assets/img/mundo-nira.webp?v=202612021509" data-src="assets/video/mundo-nira.mp4?v=202612021509" aria-label="La web de Nira Agency por dentro"></video></div>
+        <div class="world__body">
+          <span class="world__chip">Agencia</span>
+          <h3>Nira Agency</h3>
+          <p>Mi agencia. Webs, anuncios, paneles y asistentes de IA para negocios que quieren vender más y saber de dónde sale cada venta. Con clientes como Millo Gang, Red Bull, Nike o Maxody.</p>
+          <a class="world__go" href="https://niraagency.com" target="_blank" rel="noopener">Ver Nira<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="world world--nomad">
+        <div class="world__media"><video muted loop playsinline preload="none" poster="assets/img/mundo-nomad.webp?v=202612021509" data-src="assets/video/mundo-nomad.mp4?v=202612021509" aria-label="La web de Nomad Department por dentro"></video></div>
+        <div class="world__body">
+          <span class="world__chip">Marca de ropa</span>
+          <h3>Nomad Department</h3>
+          <p>Mi marca de streetwear, que fundé en 2024 con Joan Marc. Drops cortos, estética oscura y una comunidad que se une al movimiento: Guided by the Stars.</p>
+          <a class="world__go" href="https://nomadepartment.com" target="_blank" rel="noopener">Ver Nomad<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="services" id="servicios" data-theme="light" data-name="Servicios">
   <div class="services__stage">
     <div class="services__title">
@@ -307,23 +378,23 @@ html.vt-hold #main, html.vt-hold .footer, html.vt-hold body > footer { visibilit
         </div>
       </article>
       <article class="svc-card">
-        <div class="svc-card__pic"><img src="assets/img/servicio-panel.webp?v=4" alt="Panel real de Millo Gang" loading="lazy"></div>
+        <div class="svc-card__pic"><img src="assets/img/servicio-panel.webp?v=4" alt="Panel de Nira con el resumen del día" loading="lazy"></div>
         <div class="svc-card__body">
           <div class="svc-card__top"><span>03</span></div>
           <div>
             <h3>Panel</h3>
-            <p>No es un informe: es el sistema de tu negocio con tus clientes, tus cobros y tus anuncios dentro, con tu acceso privado.</p>
+            <p>No es un informe: es el sistema de tu negocio con tus clientes, tus cobros y tus anuncios dentro, con tu acceso privado. Como el panel con el que llevo Nira.</p>
           </div>
           <a class="soc svc-card__go" href="trabajos.html?cat=Webs" data-cat="Webs">Ver ejemplos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </article>
       <article class="svc-card">
-        <div class="svc-card__pic"><img src="assets/img/servicio-jarvis.webp" alt="Panel de Jarvis con las tareas del día" loading="lazy"></div>
+        <div class="svc-card__pic"><img src="assets/img/servicio-jarvis.webp" alt="El cerebro de Jarvis: las notas de Obsidian conectadas entre sí" loading="lazy"></div>
         <div class="svc-card__body">
           <div class="svc-card__top"><span>04</span></div>
           <div>
             <h3>Tu Jarvis</h3>
-            <p>Un asistente de IA que conoce tu negocio, recuerda todo y hace tareas enteras por ti: anuncios, correos, docs y vídeos, listos para que los revises.</p>
+            <p>Un asistente de IA con un cerebro que recuerda todo de tu negocio (el mío ya tiene más de 7.000 notas) y hace tareas enteras por ti: anuncios, correos, docs y vídeos.</p>
           </div>
           <a class="soc svc-card__go" href="trabajos.html?cat=Webs" data-cat="Webs">Ver ejemplos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
@@ -374,11 +445,11 @@ html.vt-hold #main, html.vt-hold .footer, html.vt-hold body > footer { visibilit
     <div class="rail">
       <div class="rail__track" aria-hidden="true"><div class="rail__fill"></div><span class="rail__dot"></span></div>
       <ol class="rail__steps">
-        <li class="step"><figure class="step__pic"><img src="assets/img/proceso/llamada.webp?v=4" width="1200" height="675" alt="Edgar Alvarx de perfil" loading="lazy" decoding="async"></figure><span class="step__n">01</span><h3 class="sr-only">Llamada</h3><p>En una llamada de 30 minutos entendemos tu negocio, qué vendes y qué te frena.</p></li>
-        <li class="step"><figure class="step__pic"><img src="assets/img/proceso/propuesta.webp?v=4" width="1200" height="675" alt="Propuesta real de Nira para un cliente" loading="lazy" decoding="async"></figure><span class="step__n">02</span><h3 class="sr-only">Propuesta</h3><p>Te preparamos una propuesta a medida con precio cerrado y plazos.</p></li>
+        <li class="step"><figure class="step__pic"><img src="assets/img/proceso/llamada.webp?v=4" width="1200" height="675" alt="Edgar Alvarx" loading="lazy" decoding="async"></figure><span class="step__n">01</span><h3 class="sr-only">Llamada</h3><p>En una llamada de 30 minutos entendemos tu negocio, qué vendes y qué te frena.</p></li>
+        <li class="step"><figure class="step__pic"><img src="assets/img/proceso/propuesta.webp?v=4" width="1200" height="675" alt="Propuesta de Nira para Elite Expeditions" loading="lazy" decoding="async"></figure><span class="step__n">02</span><h3 class="sr-only">Propuesta</h3><p>Te preparamos una propuesta a medida con precio cerrado y plazos.</p></li>
         <li class="step"><figure class="step__pic"><img src="assets/img/proceso/montaje.webp?v=4" width="1200" height="675" alt="Millo World, montado por Nira para Bryant Myers" loading="lazy" decoding="async"></figure><span class="step__n">03</span><h3 class="sr-only">Montaje</h3><p>Montamos tu web, tus anuncios y tu panel, y lo validas antes de salir.</p></li>
         <li class="step"><figure class="step__pic"><img src="assets/img/proceso/lanzamiento.webp?v=4" width="1200" height="675" alt="Tablero de piezas de una campaña real" loading="lazy" decoding="async"></figure><span class="step__n">04</span><h3 class="sr-only">Lanzamiento</h3><p>Salimos a vender con todo medido desde el primer día.</p></li>
-        <li class="step"><figure class="step__pic"><img src="assets/img/proceso/medicion.webp?v=4" width="1200" height="675" alt="Panel de números de Nira" loading="lazy" decoding="async"></figure><span class="step__n">05</span><h3 class="sr-only">Medición</h3><p>Cada semana corregimos lo que no funciona y ves en tu panel cuánto vende.</p></li>
+        <li class="step"><figure class="step__pic"><img src="assets/img/proceso/medicion.webp?v=4" width="1200" height="675" alt="Analytics del panel de Nira con datos de demostración" loading="lazy" decoding="async"></figure><span class="step__n">05</span><h3 class="sr-only">Medición</h3><p>Cada semana corregimos lo que no funciona y ves en tu panel cuánto vende.</p></li>
       </ol>
     </div>
   </div></div>
@@ -390,10 +461,10 @@ html.vt-hold #main, html.vt-hold .footer, html.vt-hold body > footer { visibilit
     <div class="fees__row">
       <p class="fees__word fees__word--l" aria-hidden="true">Tarifas</p>
       <div class="fees__media" aria-hidden="true">
-        <img fetchpriority="low" src="assets/img/portadas/g04-summerrockz-beachparty.webp" alt="">
-        <img fetchpriority="low" src="assets/img/portadas/g09-wyn-vasos.webp" alt="">
-        <img fetchpriority="low" src="assets/img/portadas/g18-twofive-eclipse.webp" alt="">
-        <img fetchpriority="low" src="assets/img/portadas/g02-maxody-creatina.webp" alt="">
+        <img fetchpriority="low" src="assets/img/creativos-millo-meet.webp?v=202612021509" alt="">
+        <img fetchpriority="low" src="assets/img/creativos-summerrockz.webp?v=202612021509" alt="">
+        <img fetchpriority="low" src="assets/img/creativos-marcas.webp?v=202612021509" alt="">
+        <img fetchpriority="low" src="assets/img/creativos-negocios.webp?v=202612021509" alt="">
       </div>
       <p class="fees__word fees__word--r" aria-hidden="true">precio</p>
     </div>
@@ -614,8 +685,8 @@ html.vt-hold #main, html.vt-hold .footer, html.vt-hold body > footer { visibilit
 
 <div class="wt" aria-hidden="true"></div>
 
-<script src="js/vendor/gsap.min.js?v=202612021439" defer></script>
-<script src="js/vendor/ScrollTrigger.min.js?v=202612021439" defer></script>
-<script src="js/main.js?v=202612021439" defer></script>
+<script src="js/vendor/gsap.min.js?v=202612021509" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js?v=202612021509" defer></script>
+<script src="js/main.js?v=202612021509" defer></script>
 </body>
 </html>
