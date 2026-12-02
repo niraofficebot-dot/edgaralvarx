@@ -788,9 +788,9 @@
         var H2 = Math.min(Math.max(window.innerHeight * 0.74, 520), 760);
         L.H = H2;
         var tw = Math.min(Math.max(W * 0.1, 96), 150), th = tw * 9 / 16, gap = 12;
-        var colH = 5 * th + 4 * gap;
+        var nt = n - 1; var colH = nt * th + (nt - 1) * gap; if (colH > H2) { th = (H2 - (nt - 1) * gap) / nt; tw = th * 16 / 9; colH = H2; }
         L.thumbs = [];
-        for (var i = 0; i < 5; i++) L.thumbs.push({ x: 0, y: (H2 - colH) / 2 + i * (th + gap), w: tw, h: th });
+        for (var i = 0; i < nt; i++) L.thumbs.push({ x: 0, y: (H2 - colH) / 2 + i * (th + gap), w: tw, h: th });
         var infoW = Math.min(W * 0.26, 360);
         var areaX = tw + 40, areaW = W - areaX - infoW - 48;
         var mw, mh;
@@ -801,10 +801,10 @@
       } else {
         var mw2 = W, mh2 = W * 9 / 16;
         if (vertical) { mh2 = Math.min(window.innerHeight * 0.62, 560); mw2 = mh2 * 9 / 16; }
-        var gap2 = 8, tw2 = (W - 4 * gap2) / 5, th2 = tw2 * 9 / 16;
+        var gap2 = 8, tw2 = (W - (n - 2) * gap2) / (n - 1), th2 = tw2 * 9 / 16;
         L.main = { x: (W - mw2) / 2, y: 0, w: mw2, h: mh2 };
         L.thumbs = [];
-        for (var j = 0; j < 5; j++) L.thumbs.push({ x: j * (tw2 + gap2), y: mh2 + 14, w: tw2, h: th2 });
+        for (var j = 0; j < n - 1; j++) L.thumbs.push({ x: j * (tw2 + gap2), y: mh2 + 14, w: tw2, h: th2 });
         var infoTop = mh2 + 14 + th2 + 24;
         L.info = { left: 0, top: infoTop, width: W, height: null };
         info.style.cssText = 'left:0;top:' + infoTop + 'px;width:' + W + 'px;bottom:auto;height:auto;';
