@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Edgar Alvarx — Webs, anuncios y paneles que hacen vender</title>
+  <meta name="description" content="Edgar Alvarx, CEO de Nira Agency: webs, anuncios y paneles para negocios que quieren vender más y saber de dónde sale cada venta. Casos reales: Nike, Red Bull, Millo Gang, Maxody.">
+  <meta name="theme-color" content="#1A1A1C">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/img/icono-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:title" content="Edgar Alvarx — CEO de Nira Agency">
+  <meta property="og:description" content="Webs, anuncios y paneles para negocios que quieren vender más. Casos reales.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://edgaralvarx.com/">
+  <meta property="og:image" content="https://edgaralvarx.com/assets/img/compartir.jpg">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://edgaralvarx.com/">
+  <link rel="preload" href="fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/InterTight-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css?v=202612021700">
+  <style>
+/* Se inserta dentro de <head> de cada página (construir.py, {{VT_CSS}}):
+   el navegador tiene que conocer estas reglas antes de pintar la página nueva. */
+/* Cambio de página portafolio <-> Trabajos (View Transitions; 30/11, segunda versión).
+   Tres tiempos seguidos, 1,7 s en total, cada uno con la curva cubic-bezier(.83,0,.17,1):
+   1) la página actual se encoge a 0,86; 2) sale hacia arriba mientras la nueva
+   entra desde abajo, también a 0,86; 3) la nueva crece hasta llenar la pantalla.
+   Debajo, el negro de la web. Al volver, el mismo movimiento hacia abajo. */
+@view-transition { navigation: auto; }
+::view-transition { background: var(--ink); }
+html:active-view-transition-type(shift, shift-back)::view-transition-old(root),
+html:active-view-transition-type(shift, shift-back)::view-transition-new(root) {
+  animation-duration: 1.7s; animation-timing-function: linear; animation-fill-mode: both; mix-blend-mode: normal;
+  transform-origin: 50% 50%;
+}
+html:active-view-transition-type(shift)::view-transition-old(root) { animation-name: pg-out; }
+html:active-view-transition-type(shift)::view-transition-new(root) { animation-name: pg-in; }
+html:active-view-transition-type(shift-back)::view-transition-old(root) { animation-name: pg-out-back; }
+html:active-view-transition-type(shift-back)::view-transition-new(root) { animation-name: pg-in-back; }
+@keyframes pg-out {
+  0% { transform: translateY(0) scale(1); animation-timing-function: cubic-bezier(.83,0,.17,1); }
+  32% { transform: translateY(0) scale(.86); animation-timing-function: cubic-bezier(.83,0,.17,1); }
+  68%, 100% { transform: translateY(-100%) scale(.86); visibility: hidden; }
+}
+@keyframes pg-in {
+  0%, 32% { transform: translateY(100%) scale(.86); animation-timing-function: cubic-bezier(.83,0,.17,1); }
+  68% { transform: translateY(0) scale(.86); animation-timing-function: cubic-bezier(.83,0,.17,1); }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes pg-out-back {
+  0% { transform: translateY(0) scale(1); animation-timing-function: cubic-bezier(.83,0,.17,1); }
+  32% { transform: translateY(0) scale(.86); animation-timing-function: cubic-bezier(.83,0,.17,1); }
+  68%, 100% { transform: translateY(100%) scale(.86); visibility: hidden; }
+}
+@keyframes pg-in-back {
+  0%, 32% { transform: translateY(-100%) scale(.86); animation-timing-function: cubic-bezier(.83,0,.17,1); }
+  68% { transform: translateY(0) scale(.86); animation-timing-function: cubic-bezier(.83,0,.17,1); }
+  100% { transform: translateY(0) scale(1); }
+}
+/* mientras main.js coloca la página al volver de Trabajos (ver la cabecera de index) */
+html.vt-hold body { background: var(--vt-bg, #F5F4F1) !important; }
+html.vt-hold #main, html.vt-hold .footer, html.vt-hold body > footer { visibility: hidden !important; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+  </style>
+  <script>
+    (function (d) {
+      d.classList.add('js');
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        d.classList.add('has-motion');
+        // si se llega desde la transición entre páginas, la cortina tapa desde el primer momento
+        try { if (sessionStorage.getItem('pt')) d.classList.add('pt-on'); } catch (e) { /* sin almacenamiento */ }
+        // al llegar con la transición entre páginas, el navegador no pinta la página
+        // nueva hasta que main.js la ha colocado (sección de vuelta, ficha, etc.):
+        // así la transición enseña la página ya en su sitio y no salta después
+        // 30/11: al volver de Trabajos, la página se queda tapada con el color de la
+        // sección de destino hasta que main.js la coloca. Si el navegador la pinta
+        // antes (scripts lentos), se ve ese color y no la portada un instante
+        try { if (sessionStorage.getItem('vt')) { d.classList.add('vt-hold'); var vb = sessionStorage.getItem('volverVt') || sessionStorage.getItem('volverBg'); if (vb) d.style.setProperty('--vt-bg', vb); setTimeout(function () { d.classList.remove('vt-hold'); }, 6000); } } catch (e) { /* nada */ }
+        try { if (sessionStorage.getItem('vt')) { var lx = document.createElement('link'); lx.rel = 'expect'; lx.href = '#vt-listo'; lx.setAttribute('blocking', 'render'); document.head.appendChild(lx); } } catch (e) { /* nada */ }
+        // 24/11: entrada al abrir la web (sin venir de Trabajos ni a una sección
+        // concreta): la página aparece por una ventana que nace donde va el menú
+        try { if (!location.hash && !sessionStorage.getItem('pt') && !sessionStorage.getItem('vt')) d.classList.add('ld-on'); } catch (e) { if (!location.hash) d.classList.add('ld-on'); }
+        // transición «shift» (cambio de página con View Transitions): solo cuando
+        // la ha pedido la web (ir a Trabajos o volver); el resto, sin animación
+        // también con las flechas atrás/adelante del navegador entre las dos páginas
+        function vtNav(from, to, type) {
+          if (type !== 'traverse' || !from || !to) return null;
+          var a = /trabajos\.html/.test(from), z = /trabajos\.html/.test(to);
+          return a && !z ? 'shift-back' : (!a && z ? 'shift' : null);
+        }
+        window.addEventListener('pagereveal', function (ev) {
+          if (!ev.viewTransition) return;
+          var t = null;
+          try { t = sessionStorage.getItem('vt'); sessionStorage.removeItem('vt'); } catch (e) { t = null; }
+          try { var ac = window.navigation && navigation.activation; if (!t && ac) t = vtNav(ac.from && ac.from.url, location.href, ac.navigationType); } catch (e) { /* nada */ }
+          if (t) { ev.viewTransition.types.add(t); d.classList.add('vt-in'); } else ev.viewTransition.skipTransition();
+        });
+        window.addEventListener('pageswap', function (ev) {
+          if (!ev.viewTransition) return;
+          var t = null;
+          try { t = sessionStorage.getItem('vt'); } catch (e) { t = null; }
+          try { if (!t && ev.activation) t = vtNav(location.href, ev.activation.entry && ev.activation.entry.url, ev.activation.navigationType); } catch (e) { /* nada */ }
+          if (t) ev.viewTransition.types.add(t); else ev.viewTransition.skipTransition();
+        });
+        // Red de seguridad: si las animaciones no llegan a funcionar, se muestra todo
+        // sin animar. Solo salta si los scripts fallan (DOMContentLoaded llega después de
+        // ejecutarlos) o si a los 15 s aún no han llegado; antes saltaba a los 4 s y, con
+        // conexión lenta, dejaba la web a medias (30/11). window.__sinAnim avisa a main.js.
+        var sinAnim = function () { if (!window.gsap || !window.__ready) { window.__sinAnim = true; d.classList.remove('has-motion', 'pt-on', 'ld-on', 'vt-hold'); } };
+        document.addEventListener('DOMContentLoaded', function () { setTimeout(sinAnim, 0); });
+        setTimeout(sinAnim, 15000);
+        setTimeout(function () { if (!window.__ldGo) d.classList.remove('ld-on'); }, 4000);
+      }
+    })(document.documentElement);
+  </script>
+</head>
+<body>
+<div class="pt" aria-hidden="true"></div>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="hdr" data-hdr>
+  <div class="hdr__right">
+    <nav class="island" data-island aria-label="Menú principal">
+      <button class="island__bar" type="button" aria-expanded="false" aria-controls="menu-list">
+        <span class="island__now">Menú</span>
+        <span class="island__dot" aria-hidden="true"></span>
+      </button>
+      <div class="island__panel">
+        <div class="island__head"><span>Secciones</span><button class="island__close" type="button">Cerrar</button></div>
+        <ul class="island__list" id="menu-list">
+          <li><a href="#inicio" data-go="inicio"><span>01</span>Inicio</a></li><li><a href="#enfoque" data-go="enfoque"><span>02</span>Enfoque</a></li><li><a href="#sobre-mi" data-go="sobre-mi"><span>03</span>Sobre mí</a></li><li><a href="#mejores-videos" data-go="mejores-videos"><span>04</span>Casos reales</a></li><li><a href="#marcas" data-go="marcas"><span>05</span>Resultados</a></li><li><a href="#servicios" data-go="servicios"><span>06</span>Servicios</a></li><li><a href="#proceso" data-go="proceso"><span>07</span>Proceso</a></li><li><a href="#tarifas" data-go="tarifas"><span>08</span>Tarifas</a></li><li><a href="#contacto" data-go="contacto"><span>09</span>Contacto</a></li><li><a href="#preguntas" data-go="preguntas"><span>10</span>Preguntas frecuentes</a></li><li class="island__work"><a href="trabajos.html" data-go="trabajos"><span>11</span>Trabajos<i class="cta-btn__ic" aria-hidden="true"><svg class="cta-btn__a1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg class="cta-btn__a2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></li>
+        </ul>
+      </div>
+    </nav>
+    <a class="cta-btn" href="#contacto" data-go="contacto">Contacto<span class="cta-btn__ic" aria-hidden="true">
+      <svg class="cta-btn__a1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <svg class="cta-btn__a2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </span></a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ 1. Portada → Enfoque → Sobre mí ============ -->
+<section class="intro" id="inicio" data-theme="dark" data-name="Inicio" aria-label="Portada">
+  <div class="intro__stage">
+    <div class="intro__hero">
+      <div class="intro__media">
+        <!-- Cuando tengas el vídeo de portada: sustituye la imagen por
+             <video src="assets/video/portada.mp4" poster="assets/img/portada.webp?v=3" autoplay muted loop playsinline></video> -->
+        <img src="assets/img/portada-retrato.webp?v=3" alt="Retrato en blanco y negro de Edgar Alvarx con gorra y gafas de sol" width="2048" height="1152" fetchpriority="high">
+      </div>
+      <div class="intro__row">
+        <div class="intro__id">
+          <h1 class="intro__name"><span class="intro__name-l">Edgar</span><span class="intro__name-l">Alvarx</span></h1>
+          <p class="intro__tag">CEO de Nira Agency<br>&amp; emprendedor</p>
+          <p class="intro__soc"><a href="https://www.instagram.com/edgaralvarx/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a><a href="https://www.tiktok.com/@edgaralvarx" target="_blank" rel="noopener">TikTok <span aria-hidden="true">↗</span></a></p>
+        </div>
+        <div class="intro__side" aria-hidden="true">
+          <p>Portafolio<br>2026</p>
+          <p class="intro__scroll">Desliza <span>↓</span></p>
+        </div>
+      </div>
+      <div class="intro__veil" aria-hidden="true"><canvas></canvas></div>
+    </div>
+
+    <div class="focus" id="enfoque" data-name="Enfoque" role="region" aria-label="Enfoque">
+      <div class="focus__inner">
+        <p class="focus__text"><span class="focus__thumb" aria-hidden="true"><img src="assets/img/portada.webp?v=3" alt=""></span>Un emprendedor que no solo<br class="br-m"> te hace una web,<br class="br-d"> sino el sistema que tu negocio necesita<br class="br-d"> para vender más cada mes y saber por qué.</p>
+      </div>
+    </div>
+
+    <div class="about" id="sobre-mi" data-name="Sobre mí">
+      <div class="about__frame" aria-hidden="true">
+        <div class="about__half about__half--l"><div class="about__pic"><img src="assets/img/portada.webp?v=3" alt=""></div></div>
+        <div class="about__half about__half--r"><div class="about__pic"><img src="assets/img/portada.webp?v=3" alt=""></div></div>
+      </div>
+      <div class="about__grid">
+        <div class="about__photo"><img src="assets/img/portada.webp?v=3" alt="Edgar Alvarx como staff en un evento de Red Bull" loading="lazy"></div>
+        <div class="about__copy">
+          <h2 class="label">Sobre mí</h2>
+          <p>Tengo 26 años, soy de Barcelona y dirijo Nira Agency. Monto webs, anuncios y paneles para negocios que quieren vender más y saber de dónde sale cada venta. Para mí el marketing no es magia: es sistema, datos y ejecución repetida.</p>
+          <p>También soy cofundador de Nomad Department, una marca de ropa, y juego al fútbol con Rōnin FC y en la Kings League con Porcinos FC. Lo que aprendo con mis proyectos es lo que aplico con cada cliente.</p>
+          <nav class="about__links footer__links" aria-label="Redes y correo">
+            <a class="soc" href="https://www.instagram.com/edgaralvarx/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>Instagram</a>
+        <a class="soc" href="https://www.tiktok.com/@edgaralvarx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</a>
+        <a class="soc" href="mailto:info@niraagency.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>info@niraagency.com</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. Mejores vídeos ============ -->
+<section class="best" id="mejores-videos" data-theme="light" data-name="Mejores vídeos">
+  <div class="wrap">
+    <div class="stack" data-stack>
+      <h2 class="best__title"><span class="best__t1">Casos</span> <span class="best__t2">reales</span></h2>
+      <button class="stack__close" type="button" aria-label="Cerrar la galería"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <article class="stack__card" data-i="0" data-video="assets/video/toma.mp4" data-orient="horizontal" tabindex="0" role="button" aria-label="Nike · Toma">
+        <img src="assets/img/portadas/toma.webp" alt="" loading="lazy" decoding="async">
+        <span class="stack__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        <template><div class="meta"><span class="chip chip--magma">Web</span><span class="chip">Eventos</span></div><h3>Nike · Toma</h3><p class="desc">La web oficial del torneo de Nike en Barcelona: inscripciones, pagos, cuadros y resultados en directo hasta la final.</p><p class="role"><strong>Lo que hicimos:</strong> web oficial del torneo, sistema de inscripciones y pagos, cuadros y resultados en directo.</p></template>
+      </article>
+      <article class="stack__card" data-i="1" data-video="assets/video/millo.mp4" data-orient="horizontal" tabindex="0" role="button" aria-label="Millo Gang">
+        <img src="assets/img/portadas/millo.webp" alt="" loading="lazy" decoding="async">
+        <span class="stack__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        <template><div class="meta"><span class="chip chip--magma">Web</span><span class="chip">Moda y música</span></div><h3>Millo Gang</h3><p class="desc">La tienda y el club de la marca de Bryant Myers: catálogo, membresía y sus propias monedas para los fans.</p><p class="role"><strong>Lo que hicimos:</strong> tienda online de Millo Gang, catálogo de productos, membresía del club.</p></template>
+      </article>
+      <article class="stack__card" data-i="2" data-video="assets/video/redbull.mp4" data-orient="horizontal" tabindex="0" role="button" aria-label="Red Bull">
+        <img src="assets/img/portadas/redbull.webp" alt="" loading="lazy" decoding="async">
+        <span class="stack__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        <template><div class="meta"><span class="chip chip--magma">Web</span><span class="chip">Eventos</span></div><h3>Red Bull</h3><p class="desc">Plataforma del Red Bull Qualifier con sedes en Madrid, Barcelona y Bilbao, inscripciones por ciudad y resultados en directo.</p><p class="role"><strong>Lo que hicimos:</strong> web multiciudad del torneo, inscripciones por sede, cuadros y resultados en directo.</p></template>
+      </article>
+      <article class="stack__card" data-i="3" data-video="assets/video/maxody.mp4" data-orient="horizontal" tabindex="0" role="button" aria-label="Maxody">
+        <img src="assets/img/portadas/maxody.webp" alt="" loading="lazy" decoding="async">
+        <span class="stack__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        <template><div class="meta"><span class="chip chip--magma">Web</span><span class="chip">Suplementos</span></div><h3>Maxody</h3><p class="desc">Tienda de suplementos rediseñada de arriba abajo, con packs, compra recurrente y la medición conectada a los anuncios.</p><p class="role"><strong>Lo que hicimos:</strong> tienda rediseñada al completo, fichas y checkout optimizados, packs y compra recurrente.</p></template>
+      </article>
+      <article class="stack__card" data-i="4" data-video="assets/video/maison.mp4" data-orient="horizontal" tabindex="0" role="button" aria-label="Maison Noir">
+        <img src="assets/img/portadas/maison.webp" alt="" loading="lazy" decoding="async">
+        <span class="stack__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        <template><div class="meta"><span class="chip chip--magma">Web</span><span class="chip">Moda</span></div><h3>Maison Noir</h3><p class="desc">Tienda de ropa en Shopify hecha desde cero, con acceso solo para miembros y el registro conectado al correo.</p><p class="role"><strong>Lo que hicimos:</strong> tienda Shopify desde cero, página de acceso solo para miembros, registro de miembros conectado a Klaviyo.</p></template>
+      </article>
+      <article class="stack__card" data-i="5" data-video="assets/video/valhalla.mp4" data-orient="horizontal" tabindex="0" role="button" aria-label="Valhalla">
+        <img src="assets/img/portadas/valhalla.webp" alt="" loading="lazy" decoding="async">
+        <span class="stack__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        <template><div class="meta"><span class="chip chip--magma">Web</span><span class="chip">Deporte</span></div><h3>Valhalla</h3><p class="desc">Landing de captación para los anuncios de un centro de boxeo: reserva de cita y testimonios en vídeo de alumnos reales.</p><p class="role"><strong>Lo que hicimos:</strong> landing para los anuncios del centro, reserva de asesoramiento con Calendly, testimonios en vídeo de alumnos reales.</p></template>
+      </article>
+      <div class="stack__info" aria-live="polite"></div>
+      <p class="stack__hint">Pulsa para ver</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2b. Marcas y resultados ============
+     Donut de logos (gira al deslizar, en el sentido del scroll) + cifras.
+     Las cifras vienen de la web actual (sección «Mis resultados en redes»).
+     Para cambiar una cifra: data-to (número), data-dec (decimales) y el texto que
+     se ve sin animación. --h es la altura relativa de cada logo. -->
+<section class="brands" id="marcas" data-theme="light" data-name="Resultados">
+  <div class="ring" aria-label="Marcas con las que hemos trabajado: Nike, Red Bull, Millo Gang, Maxody, WYN, TwoFive, Maison Noir, Valhalla, Unika Home, Nomad Department" role="img">
+    <div class="ring__tilt">
+      <div class="ring__spin">
+        <span class="ring__it" style="--h:30"><img src="assets/img/marcas/nike-toma.svg" alt="" draggable="false"></span>
+        <span class="ring__it" style="--h:30"><img src="assets/img/marcas/red-bull.svg" alt="" draggable="false"></span>
+        <span class="ring__it" style="--h:30"><img src="assets/img/marcas/millo-gang.svg" alt="" draggable="false"></span>
+        <span class="ring__it" style="--h:30"><img src="assets/img/marcas/maxody.svg" alt="" draggable="false"></span>
+        <span class="ring__it" style="--h:34"><img src="assets/img/marcas/wyn.svg" alt="" draggable="false"></span>
+        <span class="ring__it" style="--h:30"><img src="assets/img/marcas/twofive.svg" alt="" draggable="false"></span>
+        <span class="ring__it" style="--h:26"><img src="assets/img/marcas/maison-noir.svg" alt="" draggable="false"></span>
+        <span class="ring__it" style="--h:28"><img src="assets/img/marcas/valhalla.svg" alt="" draggable="false"></span>
+        <span class="ring__it" style="--h:28"><img src="assets/img/marcas/unika-home.svg" alt="" draggable="false"></span>
+        <span class="ring__it" style="--h:26"><img src="assets/img/marcas/nomad.svg" alt="" draggable="false"></span>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="qa__head">
+      <h2 class="label">Marcas y resultados</h2>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="stat__n">01</span><p class="stat__v"><span class="stat__num" data-to="3.4" data-dec="1">3,4</span>x</p><p class="stat__t">Lo que devolvió cada euro en anuncios de Maxody</p></div>
+      <div class="stat"><span class="stat__n">02</span><p class="stat__v">+<span class="stat__num" data-to="240000">240.000</span></p><p class="stat__t">Seguidores entre Instagram y TikTok</p></div>
+      <div class="stat"><span class="stat__n">03</span><p class="stat__v"><span class="stat__num" data-to="9.1" data-dec="1">9,1</span>&nbsp;M</p><p class="stat__t">Me gusta en TikTok</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. Servicios ============ -->
+<section class="services" id="servicios" data-theme="light" data-name="Servicios">
+  <div class="services__stage">
+    <div class="services__title">
+      <h2 class="services__word">Servicios</h2>
+    </div>
+    <div class="svc-cards">
+      <article class="svc-card">
+        <div class="svc-card__pic"><img src="assets/img/servicio-web.webp" alt="Edgar con una de las webs de Nira en pantalla" loading="lazy"></div>
+        <div class="svc-card__body">
+          <div class="svc-card__top"><span>01</span></div>
+          <div>
+            <h3>Webs</h3>
+            <p>Tu web o tu tienda montada de principio a fin, con textos que venden y la medición puesta desde el primer día. Lista en 3 o 4 semanas.</p>
+          </div>
+          <a class="soc svc-card__go" href="trabajos.html?cat=Webs" data-cat="Webs">Ver ejemplos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="svc-card">
+        <div class="svc-card__pic"><img src="assets/img/servicio-anuncios.webp" alt="Creatividad real de un anuncio de Maxody" loading="lazy"></div>
+        <div class="svc-card__body">
+          <div class="svc-card__top"><span>02</span></div>
+          <div>
+            <h3>Anuncios</h3>
+            <p>Campañas en Instagram y Facebook con las creatividades y los textos incluidos. Las revisamos cada semana y cada mes ves qué ha vendido.</p>
+          </div>
+          <a class="soc svc-card__go" href="trabajos.html?cat=Anuncios" data-cat="Anuncios">Ver ejemplos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="svc-card">
+        <div class="svc-card__pic"><img src="assets/img/servicio-panel.webp" alt="Panel real de un cliente de Nira" loading="lazy"></div>
+        <div class="svc-card__body">
+          <div class="svc-card__top"><span>03</span></div>
+          <div>
+            <h3>Panel</h3>
+            <p>No es un informe: es el sistema de tu negocio con tus clientes, tus cobros y tus anuncios dentro, con tu acceso privado.</p>
+          </div>
+          <a class="soc svc-card__go" href="trabajos.html?cat=Webs" data-cat="Webs">Ver ejemplos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="svc-card">
+        <div class="svc-card__pic"><img src="assets/img/servicio-contenido.webp?v=3" alt="Edgar grabándose con el móvil" loading="lazy"></div>
+        <div class="svc-card__body">
+          <div class="svc-card__top"><span>04</span></div>
+          <div>
+            <h3>Contenido</h3>
+            <p>Pensamos, grabamos, editamos y publicamos tu contenido por ti, con los guiones preparados y una ronda de cambios incluida.</p>
+          </div>
+          <a class="soc svc-card__go" href="trabajos.html?cat=Anuncios" data-cat="Anuncios">Ver ejemplos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. Proceso ============ -->
+<section class="process" id="proceso" data-theme="light" data-name="Proceso">
+  <div class="process__stage"><div class="wrap">
+    <header class="sec-head process__head">
+      <h2 class="label">Proceso</h2>
+    </header>
+    <div class="rail">
+      <div class="rail__track" aria-hidden="true"><div class="rail__fill"></div><span class="rail__dot"></span></div>
+      <ol class="rail__steps">
+        <li class="step"><figure class="step__pic"><img src="assets/img/proceso/llamada.webp?v=3" width="1200" height="675" alt="Edgar Alvarx de perfil" loading="lazy" decoding="async"></figure><span class="step__n">01</span><h3 class="sr-only">Llamada</h3><p>En una llamada de 30 minutos entendemos tu negocio, qué vendes y qué te frena.</p></li>
+        <li class="step"><figure class="step__pic"><img src="assets/img/proceso/propuesta.webp" width="1200" height="675" alt="Panel real de un cliente de Nira" loading="lazy" decoding="async"></figure><span class="step__n">02</span><h3 class="sr-only">Propuesta</h3><p>Te preparamos una propuesta a medida con precio cerrado y plazos.</p></li>
+        <li class="step"><figure class="step__pic"><img src="assets/img/proceso/montaje.webp" width="1200" height="675" alt="Web real de Maxody hecha por Nira" loading="lazy" decoding="async"></figure><span class="step__n">03</span><h3 class="sr-only">Montaje</h3><p>Montamos tu web, tus anuncios y tu panel, y lo validas antes de salir.</p></li>
+        <li class="step"><figure class="step__pic"><img src="assets/img/proceso/lanzamiento.webp" width="1200" height="675" alt="Creatividad real de un anuncio de Maxody" loading="lazy" decoding="async"></figure><span class="step__n">04</span><h3 class="sr-only">Lanzamiento</h3><p>Salimos a vender con todo medido desde el primer día.</p></li>
+        <li class="step"><figure class="step__pic"><img src="assets/img/proceso/medicion.webp" width="1200" height="675" alt="Panel real de Millo Gang" loading="lazy" decoding="async"></figure><span class="step__n">05</span><h3 class="sr-only">Medición</h3><p>Cada semana corregimos lo que no funciona y ves en tu panel cuánto vende.</p></li>
+      </ol>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ 5. Tarifas ============ -->
+<section class="fees" id="tarifas" data-name="Tarifas">
+  <div class="fees__intro" data-theme="light">
+    <div class="fees__row">
+      <p class="fees__word fees__word--l" aria-hidden="true">Tarifas</p>
+      <div class="fees__media" aria-hidden="true">
+        <img src="assets/img/portadas/g04-summerrockz-beachparty.webp" alt="">
+        <img src="assets/img/portadas/g09-wyn-vasos.webp" alt="">
+        <img src="assets/img/portadas/g18-twofive-eclipse.webp" alt="">
+        <img src="assets/img/portadas/g02-maxody-creatina.webp" alt="">
+      </div>
+      <p class="fees__word fees__word--r" aria-hidden="true">precio</p>
+    </div>
+  </div>
+
+  <div class="fees__body" data-theme="dark">
+    <div class="fees__bg" aria-hidden="true"><img src="assets/img/portada.webp?v=3" alt="" loading="lazy"></div>
+    <div class="wrap">
+
+      <div class="folder" data-folder>
+        <div class="folder__glass" aria-hidden="true"></div>
+        <h2 class="fees__title">Tarifas</h2>
+        <div class="folder__tabs" role="tablist" aria-label="Tarifas">
+          <span class="folder__ind" aria-hidden="true"></span>
+          <button class="folder__tab" role="tab" id="tab-web" aria-controls="fee-web" aria-selected="true">Web</button>
+          <button class="folder__tab" role="tab" id="tab-ads" aria-controls="fee-ads" aria-selected="false" tabindex="-1">Anuncios</button>
+          <button class="folder__tab" role="tab" id="tab-pack" aria-controls="fee-pack" aria-selected="false" tabindex="-1">Anuncios + panel</button>
+          <button class="folder__tab" role="tab" id="tab-contenido" aria-controls="fee-contenido" aria-selected="false" tabindex="-1">Contenido</button>
+        </div>
+        <div class="folder__panel">
+          <div class="fee" id="fee-web" role="tabpanel" aria-labelledby="tab-web">
+            <div class="fee__main">
+              <p class="fee__from">Pago único</p>
+              <p class="fee__price">1.450&nbsp;€<em>+&nbsp;IVA</em></p>
+              <p class="fee__meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="14" height="14" rx="3"/><path d="M16.5 10l5-3v10l-5-3"/></svg>1 web o tienda</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>3–4 semanas</span></p>
+              <a class="fee__go" href="#contacto" data-fee="web">Pedir presupuesto<span class="cta-btn__ic" aria-hidden="true"><svg class="cta-btn__a1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg class="cta-btn__a2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            </div>
+            <div class="fee__inc">
+              <p class="fee__inc-t">Incluye</p>
+              <ul class="fee__list">
+              <li>Web o landing completa, o tienda online.</li>
+              <li>Diseño y textos que venden.</li>
+              <li>Perfecta en el móvil y en Google.</li>
+              <li>Medición instalada desde el primer día.</li>
+              <li>Soporte 30 días tras la entrega.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="fee" id="fee-ads" role="tabpanel" aria-labelledby="tab-ads" hidden>
+            <div class="fee__main">
+              <p class="fee__from">Más 450 € de puesta en marcha</p>
+              <p class="fee__price">750&nbsp;€<em>/mes</em></p>
+              <p class="fee__meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="14" height="14" rx="3"/><path d="M16.5 10l5-3v10l-5-3"/></svg>Instagram y Facebook</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Optimización semanal</span></p>
+              <a class="fee__go" href="#contacto" data-fee="ads">Pedir presupuesto<span class="cta-btn__ic" aria-hidden="true"><svg class="cta-btn__a1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg class="cta-btn__a2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            </div>
+            <div class="fee__inc">
+              <p class="fee__inc-t">Incluye</p>
+              <ul class="fee__list">
+              <li>Campañas en Instagram y Facebook.</li>
+              <li>Creatividades y textos incluidos.</li>
+              <li>Optimización cada semana.</li>
+              <li>Informe de resultados cada mes.</li>
+              <li>La inversión en anuncios va aparte.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="fee" id="fee-pack" role="tabpanel" aria-labelledby="tab-pack" hidden>
+            <div class="fee__main">
+              <p class="fee__from">El primer mes, después 850 €/mes</p>
+              <p class="fee__price">1.400&nbsp;€<em>+&nbsp;IVA</em></p>
+              <p class="fee__meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="14" height="14" rx="3"/><path d="M16.5 10l5-3v10l-5-3"/></svg>Anuncios y panel</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>3 meses y después mes a mes</span></p>
+              <a class="fee__go" href="#contacto" data-fee="pack">Pedir presupuesto<span class="cta-btn__ic" aria-hidden="true"><svg class="cta-btn__a1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg class="cta-btn__a2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            </div>
+            <div class="fee__inc">
+              <p class="fee__inc-t">Incluye</p>
+              <ul class="fee__list">
+              <li>Todo lo de Anuncios.</li>
+              <li>Tu panel montado entero, no una plantilla.</li>
+              <li>Una ficha por cliente, con su historial.</li>
+              <li>Conectado a tu web, tu tienda y tus anuncios.</li>
+              <li>Después 850 €/mes: 750 € de anuncios y 100 € del panel.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="fee" id="fee-contenido" role="tabpanel" aria-labelledby="tab-contenido" hidden>
+            <div class="fee__main">
+              <p class="fee__from">Pago único</p>
+              <p class="fee__price">980&nbsp;€<em>+&nbsp;IVA</em></p>
+              <p class="fee__meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="14" height="14" rx="3"/><path d="M16.5 10l5-3v10l-5-3"/></svg>Guiones, grabación y edición</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Publicado en tus redes</span></p>
+              <a class="fee__go" href="#contacto" data-fee="contenido">Pedir presupuesto<span class="cta-btn__ic" aria-hidden="true"><svg class="cta-btn__a1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg class="cta-btn__a2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            </div>
+            <div class="fee__inc">
+              <p class="fee__inc-t">Incluye</p>
+              <ul class="fee__list">
+              <li>Preparación de guiones.</li>
+              <li>Grabación del contenido.</li>
+              <li>Edición profesional.</li>
+              <li>Publicación en tus redes.</li>
+              <li>1 ronda de revisiones incluida.</li>
+              </ul>
+            </div>
+          </div>
+          <p class="fees__note">Precios sin IVA. La inversión en anuncios va aparte y la decides tú.</p>
+        </div>
+      </div>
+    </div>
+    <div class="fees__exit" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- ============ 6. Contacto ============ -->
+<section class="contact" id="contacto" data-theme="light" data-name="Contacto">
+  <div class="wrap contact__stage">
+    <h2 class="contact__word">Contacto</h2>
+    <div class="form-card">
+      <div class="form-card__head">
+        <h3>Cuéntame tu negocio</h3>
+      </div>
+      <form class="form-grid" action="" method="post" data-form novalidate>
+        <div class="f">
+          <label for="f-nombre">Nombre *</label>
+          <input id="f-nombre" name="nombre" type="text" placeholder="Tu nombre" required maxlength="120" autocomplete="name">
+        </div>
+        <div class="f">
+          <label for="f-email">Correo electrónico *</label>
+          <input id="f-email" name="email" type="email" placeholder="tu@empresa.com" required maxlength="160" autocomplete="email">
+        </div>
+        <div class="f">
+          <label for="f-presupuesto">Presupuesto</label>
+          <select id="f-presupuesto" name="presupuesto">
+            <option value="">Elige una opción</option>
+            <option value="Web — 1.450 € + IVA" data-fee="web">Web · 1.450 €</option>
+            <option value="Anuncios — 750 €/mes + 450 € de puesta en marcha" data-fee="ads">Anuncios · 750 €/mes</option>
+            <option value="Anuncios + panel — 1.400 € el primer mes y 850 €/mes" data-fee="pack">Anuncios + panel · 1.400 € el primer mes</option>
+            <option value="Contenido — 980 € + IVA" data-fee="contenido">Contenido · 980 €</option>
+            <option value="No estoy seguro todavía">No estoy seguro todavía</option>
+          </select>
+        </div>
+        <div class="f">
+          <label for="f-servicio">Servicio</label>
+          <select id="f-servicio" name="servicio">
+            <option value="">¿Qué necesitas?</option>
+            <option>Web o tienda</option>
+            <option>Anuncios</option>
+            <option>Panel</option>
+            <option>Contenido</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="f f--full">
+          <label for="f-detalles">Detalles del proyecto *</label>
+          <textarea id="f-detalles" name="mensaje" placeholder="Qué vendes, qué te frena y qué te gustaría conseguir" required maxlength="5000"></textarea>
+        </div>
+        <div class="f f--trap" aria-hidden="true">
+          <label for="f-trampa">No rellenar</label>
+          <input id="f-trampa" name="web_url" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <button class="form-send" type="submit">Enviar mensaje<span class="cta-btn__ic" aria-hidden="true"><svg class="cta-btn__a1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg class="cta-btn__a2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+        <p class="form-msg" role="status" aria-live="polite"></p>
+        <p class="form-legal">Usaré tus datos solo para responderte. Respondo en menos de 24 horas.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. Preguntas frecuentes ============ -->
+<section class="faq" id="preguntas" data-theme="light" data-name="Preguntas">
+  <div class="wrap">
+    <div class="qa__head">
+      <h2 class="label">Preguntas frecuentes</h2>
+    </div>
+    <div class="qa" data-qa>
+      <div class="qa__item">
+        <h3 class="qa__h"><button class="qa__q" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-q1"><span class="qa__n">01</span><span class="qa__t">¿Qué hace Nira Agency?</span><span class="qa__tag" aria-hidden="true">Nira</span><span class="qa__icon" aria-hidden="true"></span></button></h3>
+        <div class="qa__a" id="faq-1" role="region" aria-labelledby="faq-q1" hidden><p>Montamos webs, anuncios y paneles para negocios que quieren vender más. Todo medido, para que veas qué funciona y cuánto vende.</p></div>
+      </div>
+      <div class="qa__item">
+        <h3 class="qa__h"><button class="qa__q" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-q2"><span class="qa__n">02</span><span class="qa__t">¿Necesito tener algo preparado?</span><span class="qa__tag" aria-hidden="true">Inicio</span><span class="qa__icon" aria-hidden="true"></span></button></h3>
+        <div class="qa__a" id="faq-2" role="region" aria-labelledby="faq-q2" hidden><p>No. Con una llamada de 30 minutos entendemos tu negocio y te preparamos una propuesta con precio cerrado.</p></div>
+      </div>
+      <div class="qa__item">
+        <h3 class="qa__h"><button class="qa__q" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-q3"><span class="qa__n">03</span><span class="qa__t">¿Qué os diferencia?</span><span class="qa__tag" aria-hidden="true">Método</span><span class="qa__icon" aria-hidden="true"></span></button></h3>
+        <div class="qa__a" id="faq-3" role="region" aria-labelledby="faq-q3" hidden><p>No entregamos solo una web o unos anuncios: lo conectamos todo y lo medimos, y en tu panel ves de dónde sale cada venta.</p></div>
+      </div>
+      <div class="qa__item">
+        <h3 class="qa__h"><button class="qa__q" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-q4"><span class="qa__n">04</span><span class="qa__t">¿Cuánto tarda una web?</span><span class="qa__tag" aria-hidden="true">Plazos</span><span class="qa__icon" aria-hidden="true"></span></button></h3>
+        <div class="qa__a" id="faq-4" role="region" aria-labelledby="faq-q4" hidden><p>Entre 3 y 4 semanas desde que tenemos el material. Confirmamos fechas antes de empezar.</p></div>
+      </div>
+      <div class="qa__item">
+        <h3 class="qa__h"><button class="qa__q" type="button" aria-expanded="false" aria-controls="faq-5" id="faq-q5"><span class="qa__n">05</span><span class="qa__t">¿Hay permanencia?</span><span class="qa__tag" aria-hidden="true">Contrato</span><span class="qa__icon" aria-hidden="true"></span></button></h3>
+        <div class="qa__a" id="faq-5" role="region" aria-labelledby="faq-q5" hidden><p>En la web, no: es un pago único. En anuncios y panel, los tres primeros meses y después mes a mes.</p></div>
+      </div>
+      <div class="qa__item">
+        <h3 class="qa__h"><button class="qa__q" type="button" aria-expanded="false" aria-controls="faq-6" id="faq-q6"><span class="qa__n">06</span><span class="qa__t">¿La inversión en anuncios está incluida?</span><span class="qa__tag" aria-hidden="true">Anuncios</span><span class="qa__icon" aria-hidden="true"></span></button></h3>
+        <div class="qa__a" id="faq-6" role="region" aria-labelledby="faq-q6" hidden><p>No. Lo que pagas a Meta por los anuncios va aparte y lo decides tú. Nosotros cobramos la gestión.</p></div>
+      </div>
+      <div class="qa__item">
+        <h3 class="qa__h"><button class="qa__q" type="button" aria-expanded="false" aria-controls="faq-7" id="faq-q7"><span class="qa__n">07</span><span class="qa__t">¿Trabajáis fuera de Barcelona?</span><span class="qa__tag" aria-hidden="true">Clientes</span><span class="qa__icon" aria-hidden="true"></span></button></h3>
+        <div class="qa__a" id="faq-7" role="region" aria-labelledby="faq-q7" hidden><p>Sí. Trabajamos en remoto con negocios de toda España y con artistas de fuera, como Bryant Myers.</p></div>
+      </div>
+      <div class="qa__card" aria-hidden="true"><p class="qa__card-txt"></p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer" data-theme="dark">
+  <div class="wrap">
+    <div class="footer__top">
+      <p class="footer__cta">¿Tu negocio podría vender más?</p>
+      <div class="footer__links">
+        <a class="soc" href="https://www.instagram.com/edgaralvarx/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>Instagram</a>
+        <a class="soc" href="https://www.tiktok.com/@edgaralvarx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</a>
+        <a class="soc" href="mailto:info@niraagency.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>info@niraagency.com</a>
+      </div>
+    </div>
+    <p class="footer__word" aria-hidden="true">edgaralvarx<span class="dot">.</span></p>
+    <div class="footer__bottom">
+      <div class="footer__meta"><span>© <span data-year>2026</span> Edgar Alvarx · Nira Agency</span><nav class="footer__legal" aria-label="Nira Agency"><a href="https://niraagency.com" target="_blank" rel="noopener">niraagency.com</a></nav></div>
+      <nav aria-label="Pie"><a href="#mejores-videos" data-go="mejores-videos">Casos reales</a><a href="trabajos.html">Trabajos</a><a href="#tarifas" data-go="tarifas">Tarifas</a><a href="#contacto" data-go="contacto">Contacto</a></nav>
+    </div>
+  </div>
+</footer>
+
+<div class="wt" aria-hidden="true"></div>
+
+<script src="js/vendor/gsap.min.js?v=202612021700" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js?v=202612021700" defer></script>
+<script src="js/main.js?v=202612021700" defer></script>
+</body>
+</html>
