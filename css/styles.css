@@ -1862,4 +1862,6 @@ html.ld-on .hdr { opacity: 0; visibility: hidden; }
 @media (max-width: 899px) { .intro__media img { object-position: 66% 30% !important; } }
 /* «edgaralvarx.» tiene dos letras más que el original: se ajusta para que el punto no se salga */
 .footer__word { font-size: clamp(54px, 16.2vw, 290px); }
+/* 2-dic: en las miniaturas de la galería el clic va a la tarjeta, nunca al vídeo */
+.stack__card:not(.is-main) video { pointer-events: none; }
 

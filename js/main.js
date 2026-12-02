@@ -987,7 +987,9 @@
       if (pos <= 0) return;
       stopAll();
       var prev = order[0];
-      cards[prev].classList.remove('is-started');
+      cards[prev].classList.remove('is-started', 'is-playing');
+      var pv = $('video', cards[prev]); if (pv) { pv.pause(); pv.controls = false; }
+      var nv = $('video', cards[k]); if (nv) nv.controls = true;
       order[0] = k; order[pos] = prev;
       apply(true);
       setInfo(true);
