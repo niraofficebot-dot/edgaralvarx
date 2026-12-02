@@ -1076,10 +1076,12 @@
       }
     });
     // cada tramo dura 1000 unidades = below() px de scroll
-    tl.fromTo(cards[0], { y: below }, { y: 0, duration: 1000 }, 250)
-      .to(cards[0], { y: above, duration: 1000 })
-      .fromTo(cards[1], { y: below }, { y: 0, duration: 1000 }, '<')
-      .to(cards[1], { y: above, duration: 1000 });
+    // todas las tarjetas, una tras otra (2-dic: el original solo movía dos)
+    tl.fromTo(cards[0], { y: below }, { y: 0, duration: 1000 }, 250);
+    for (var ci = 0; ci < cards.length; ci++) {
+      tl.to(cards[ci], { y: above, duration: 1000 });
+      if (cards[ci + 1]) tl.fromTo(cards[ci + 1], { y: below }, { y: 0, duration: 1000 }, '<');
+    }
     // la palabra llega todavía en movimiento y frena poco a poco (sin parón al
     // anclarse). Va directa al scroll, sin retardo, para que no dé tirones.
     if (word) gsap.fromTo(word, { y: function () { return arrEnd() / 2; } }, {
